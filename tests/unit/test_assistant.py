@@ -4,8 +4,8 @@ from collections.abc import AsyncGenerator
 from typing import Any
 import pytest
 
-from core.assistant import Assistant
-from services.llm_provider import CompletionResponse, LLMProvider
+from cli_assistant.core.assistant import Assistant
+from cli_assistant.services.llm_provider import CompletionResponse, LLMProvider
 
 
 class MockProvider(LLMProvider):
