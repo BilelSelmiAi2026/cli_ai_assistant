@@ -1,0 +1,1 @@
+# Hierarchical custom exception classes
