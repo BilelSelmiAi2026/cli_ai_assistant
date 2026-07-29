@@ -22,6 +22,8 @@ dependencies = [
     "pydantic>=2.7.0",
     "pydantic-settings>=2.2.0",
     "click>=8.1.7",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.23.0",
     "rich>=13.7.1",
     "tenacity>=8.3.0",
     "tiktoken>=0.13.0",
@@ -40,6 +42,7 @@ dev = [
 
 [project.scripts]
 cli-assistant = "cli_assistant.cli:main"
+cli-assistant-web = "cli_assistant.web:run_web"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cli_assistant"]

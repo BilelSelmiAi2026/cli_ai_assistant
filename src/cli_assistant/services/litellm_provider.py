@@ -1,6 +1,7 @@
 # LiteLLM implementation (OpenAI, Anthropic, Gemini)
 """Unified LLM Provider backed by LiteLLM supporting OpenAI, Claude, Gemini, and more."""
 
+import os
 from collections.abc import AsyncGenerator
 from typing import Any
 import litellm
@@ -25,6 +26,13 @@ class LiteLLMProvider(LLMProvider):
         """
         self.model = model
 
+    def _inject_api_key(self, kwargs: dict[str, Any]) -> dict[str, Any]:
+        if "api_key" not in kwargs or not kwargs.get("api_key"):
+            env_api_key = os.getenv("OPENAI_API_KEY")
+            if env_api_key:
+                kwargs["api_key"] = env_api_key
+        return kwargs
+
     async def complete(
         self,
         messages: list[dict[str, str]],
@@ -39,7 +47,7 @@ class LiteLLMProvider(LLMProvider):
             temperature=temperature,
             max_tokens=max_tokens,
             stream=False,
-            **kwargs,
+            **self._inject_api_key(kwargs),
         )
 
         usage = getattr(response, "usage", None)
@@ -71,7 +79,7 @@ class LiteLLMProvider(LLMProvider):
             temperature=temperature,
             max_tokens=max_tokens,
             stream=True,
-            **kwargs,
+            **self._inject_api_key(kwargs),
         )
 
         async for chunk in response:
